@@ -1,0 +1,61 @@
+<div class="create-collection-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ 'createCollectionTitle' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ 'createCollectionSubtitle' | translate }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="collectionForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'collectionTitleLabel' | translate }}</mat-label>
+          <input 
+            matInput 
+            formControlName="title"
+            [placeholder]="'collectionTitlePlaceholder' | translate"
+          >
+          <mat-error *ngIf="collectionForm.get('title')?.hasError('required')">
+            {{ 'collectionTitleRequired' | translate }}
+          </mat-error>
+          <mat-error *ngIf="collectionForm.get('title')?.hasError('minlength')">
+            {{ 'collectionTitleMinlength' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'descriptionLabel' | translate }}</mat-label>
+          <textarea 
+            matInput 
+            formControlName="description"
+            [placeholder]="'descriptionPlaceholder' | translate"
+            rows="4"
+          ></textarea>
+          <mat-error *ngIf="collectionForm.get('description')?.hasError('required')">
+            {{ 'descriptionRequired' | translate }}
+          </mat-error>
+          <mat-error *ngIf="collectionForm.get('description')?.hasError('minlength')">
+            {{ 'descriptionMinlength' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button 
+            type="button" 
+            mat-button 
+            (click)="onCancel()"
+          >
+            {{ 'cancel' | translate }}
+          </button>
+          <button 
+            type="submit" 
+            mat-raised-button 
+            color="primary"
+            [disabled]="collectionForm.invalid"
+          >
+            {{ 'createCollectionButton' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

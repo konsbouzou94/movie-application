@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <span class="app-title">{{ 'appTitle' | translate }}</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/search">{{ 'searchMoviesLink' | translate }}</button>
+  <button mat-button routerLink="/collections">{{ 'myCollectionsLink' | translate }}</button>
+
+  <button mat-button [matMenuTriggerFor]="menu">{{ 'languageSwitcher' | translate }}</button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="switchLang('en')">{{ 'englishLink' | translate }}</button>
+    <button mat-menu-item (click)="switchLang('el')">{{ 'greekLink' | translate }}</button>
+  </mat-menu>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,133 @@
+.add-to-collection-dialog {
+  max-width: 600px;
+  width: 100%;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.dialog-header h2 {
+  margin: 0;
+}
+
+.dialog-content {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.movies-info {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.movies-info p {
+  margin: 0;
+  color: #555;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading-container p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.collections-list h3 {
+  margin: 0 0 16px 0;
+  color: #333;
+}
+
+.no-collections {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.no-collections mat-icon {
+  width: 100%;
+  height: 100%;
+  font-size: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+.no-collections p {
+  margin: 8px 0;
+}
+
+.collection-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collection-option {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.collection-option:hover {
+  background: #f8f9fa;
+}
+
+.collection-option.selected {
+  border-color: #1976d2;
+  background: #e3f2fd;
+}
+
+.collection-radio {
+  width: 100%;
+}
+
+.collection-radio ::ng-deep .mdc-form-field {
+  width: 100%;
+}
+
+.collection-radio ::ng-deep .mdc-radio {
+  margin-right: 12px;
+}
+
+.collection-info h4 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.collection-info p {
+  margin: 0 0 8px 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.collection-info .movie-count {
+  background: #1976d2;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

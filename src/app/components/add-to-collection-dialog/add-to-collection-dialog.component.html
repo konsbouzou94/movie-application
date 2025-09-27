@@ -1,0 +1,67 @@
+<div class="add-to-collection-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ 'addToCollectionDialog.title' | translate }}</h2>
+    <button mat-icon-button (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <div class="movies-info">
+      <p><strong>{{ 'addToCollectionDialog.selectedMovies' | translate }}</strong> {{ getMovieTitles() }}</p>
+    </div>
+
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div class="collections-list" *ngIf="!loading">
+      <h3>{{ 'addToCollectionDialog.chooseCollection' | translate }}</h3>
+
+      <div class="no-collections" *ngIf="collections.length === 0">
+        <mat-icon>folder</mat-icon>
+        <p>{{ 'addToCollectionDialog.noCollections' | translate }}</p>
+        <p>
+          <a href="/collections/create" style="cursor:pointer; color:#1976d2; text-decoration:underline;">
+            {{ 'addToCollectionDialog.createFirstCollectionPrefix' | translate }}
+          </a>
+          {{ 'addToCollectionDialog.createFirstCollectionSuffix' | translate }}
+        </p>
+      </div>
+
+      <div class="collection-options" *ngIf="collections.length > 0">
+        <mat-card
+          class="collection-option"
+          *ngFor="let collection of collections"
+          [class.selected]="selectedCollectionId === collection.id"
+          (click)="selectedCollectionId = collection.id"
+        >
+          <mat-radio-group [(ngModel)]="selectedCollectionId">
+            <mat-radio-button
+              [value]="collection.id"
+              class="collection-radio"
+            >
+              <div class="collection-info">
+                <h4>{{ collection.title }}</h4>
+                <p>{{ collection.description }}</p>
+                <span class="movie-count">{{ collection.movies.length }} {{ 'addToCollectionDialog.movies' | translate }}</span>
+              </div>
+            </mat-radio-button>
+          </mat-radio-group>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="cancel()">{{ 'addToCollectionDialog.cancel' | translate }}</button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="addToCollection()"
+      [disabled]="!selectedCollectionId || collections.length === 0"
+    >
+      {{ 'addToCollectionDialog.addToCollection' | translate }}
+    </button>
+  </div>
+</div>

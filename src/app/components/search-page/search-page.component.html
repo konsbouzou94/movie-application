@@ -1,0 +1,72 @@
+<div class="search-container">
+
+  <div class="welcome-message">
+    <h2>{{ 'searchPage.startSearching' | translate }}</h2>
+  
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-icon>search</mat-icon>
+      <input
+        #searchInput
+        matInput
+        [formControl]="searchControl"
+        appSearchValidation
+        [placeholder]="'searchPage.fieldPlaceholder' | translate"
+      >
+    </mat-form-field>
+    <mat-error *ngIf="getValidationError()">{{ getValidationError() }}</mat-error>
+  </div>
+
+  
+
+  <div class="actions" *ngIf="selectedMovies.size > 0">
+    <button mat-raised-button color="primary" (click)="addToCollection()">
+      <mat-icon>add</mat-icon>
+      {{ 'searchPage.addToCollectionBtn' | translate:{count: selectedMovies.size} }}
+    </button>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+    <p>{{ 'searchPage.searchingMessage' | translate }}</p>
+  </div>
+
+  <div class="results-container" *ngIf="!loading && movies.length > 0">
+    <div class="movies-grid">
+      <mat-card class="movie-card" *ngFor="let movie of movies">
+        <mat-checkbox
+          [checked]="selectedMovies.has(movie.id)"
+          (change)="toggleMovieSelection(movie.id)"
+          class="movie-checkbox"
+        ></mat-checkbox>
+
+        <img
+          [src]="getImageUrl(movie.poster_path)"
+          [alt]="movie.title"
+          class="movie-poster"
+          appImageFallback
+          (click)="openMovieDetails(movie.id)"
+        >
+
+        <mat-card-content>
+          <h3 class="movie-title" (click)="openMovieDetails(movie.id)">{{ movie.title }}</h3>
+          <div class="movie-rating">
+            <mat-icon>star</mat-icon>
+            <span>{{ movie.vote_average.toFixed(1) }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <mat-paginator
+      [length]="totalResults"
+      [pageSize]="pageSize"
+      [pageIndex]="currentPage - 1"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+
+  <div class="no-results" *ngIf="!loading && searchControl.value && searchControl.value.length >= 3 && movies.length === 0">
+    <p>{{ 'searchPage.noMoviesFound' | translate:{query: searchControl.value} }}</p>
+  </div>
+</div>

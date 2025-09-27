@@ -1,0 +1,97 @@
+.collections-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #333;
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.collection-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.collection-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.collection-card mat-card-header {
+  position: relative;
+}
+
+.delete-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.collection-card:hover .delete-button {
+  opacity: 1;
+}
+
+.collection-card mat-card-title {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.collection-card mat-card-subtitle {
+  color: #666;
+  font-size: 14px;
+}
+
+.description {
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.collection-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+}
+
+.empty-state h2 {
+  margin: 0 0 16px 0;
+  color: #333;
+}
+
+.empty-state p {
+  margin: 0 0 32px 0;
+  font-size: 16px;
+}

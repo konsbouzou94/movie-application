@@ -1,0 +1,92 @@
+<div class="movie-details-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ 'movieDetailsTitle' | translate }}</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner></mat-spinner>
+      <p>{{ 'loadingMovieDetails' | translate }}</p>
+    </div>
+
+    <div class="movie-content" *ngIf="!loading && movie">
+      <div class="movie-header">
+        <img 
+          [src]="getImageUrl(movie.poster_path)" 
+          [alt]="movie.title"
+          class="movie-poster"
+          appImageFallback
+        >
+        <div class="movie-info">
+          <h1>{{ movie.title }}</h1>
+          <div class="rating-info">
+            <mat-icon>star</mat-icon>
+            <span>{{ movie.vote_average.toFixed(1) }} ({{ movie.vote_count }} {{ 'votes' | translate }})</span>
+          </div>
+          <p class="overview">{{ movie.overview }}</p>
+        </div>
+      </div>
+
+      <div class="movie-details-grid">
+        <div class="detail-item">
+          <strong>{{ 'releaseDate' | translate }}</strong>
+          <span>{{ formatDate(movie.release_date) }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <strong>{{ 'budget' | translate }}</strong>
+          <span>{{ formatCurrency(movie.budget) }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <strong>{{ 'revenue' | translate }}</strong>
+          <span>{{ formatCurrency(movie.revenue) }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <strong>{{ 'spokenLanguages' | translate }}</strong>
+          <span>{{ formatSpokenLanguages() }}</span>
+        </div>
+      </div>
+
+      <div class="rating-section">
+        <h3>Rate this movie</h3>
+        <div class="rating-controls">
+          <mat-form-field appearance="outline">
+            <mat-label>Your Rating</mat-label>
+            <mat-select [(ngModel)]="rating">
+              <mat-option [value]="0">No rating</mat-option>
+              <mat-option [value]="1">1 - Poor</mat-option>
+              <mat-option [value]="2">2 - Fair</mat-option>
+              <mat-option [value]="3">3 - Good</mat-option>
+              <mat-option [value]="4">4 - Very Good</mat-option>
+              <mat-option [value]="5">5 - Excellent</mat-option>
+              <mat-option [value]="6">6 - Outstanding</mat-option>
+              <mat-option [value]="7">7 - Exceptional</mat-option>
+              <mat-option [value]="8">8 - Amazing</mat-option>
+              <mat-option [value]="9">9 - Masterpiece</mat-option>
+              <mat-option [value]="10">10 - Perfect</mat-option>
+            </mat-select>
+          </mat-form-field>
+          
+          <button 
+            mat-raised-button 
+            color="primary" 
+            (click)="submitRating()"
+            [disabled]="rating === 0 || ratingLoading"
+          >
+            <mat-spinner diameter="20" *ngIf="ratingLoading"></mat-spinner>
+            <span *ngIf="!ratingLoading">Submit Rating</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="close()">Close</button>
+  </div>
+</div>
